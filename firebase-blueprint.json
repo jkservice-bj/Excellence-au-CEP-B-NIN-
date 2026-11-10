@@ -1,0 +1,95 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Student user profile information for Benin CM2 pupils",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "User unique identifier matching auth UID",
+          "maxLength": 128
+        },
+        "name": {
+          "type": "string",
+          "description": "Full name of the pupil",
+          "maxLength": 100
+        },
+        "email": {
+          "type": "string",
+          "description": "Email address of the pupil or parent",
+          "maxLength": 150
+        },
+        "school": {
+          "type": "string",
+          "description": "Primary school attended in Benin",
+          "maxLength": 150
+        },
+        "department": {
+          "type": "string",
+          "description": "Administrative department in Benin",
+          "maxLength": 50
+        },
+        "avatarSeed": {
+          "type": "string",
+          "description": "Seed used for avatar generation",
+          "maxLength": 50
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Creation timestamp in ISO format",
+          "maxLength": 50
+        }
+      },
+      "required": ["id", "name", "email", "school", "department", "createdAt"]
+    },
+    "UserDataStore": {
+      "title": "UserDataStore",
+      "description": "Persistent study progress, unlocked quiz stages, bookmarks and daily challenges",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "User identifier matching auth UID",
+          "maxLength": 128
+        },
+        "progress": {
+          "type": "object",
+          "description": "Quiz completion status and scores for ES and EST"
+        },
+        "bookmarks": {
+          "type": "array",
+          "description": "List of bookmarked question IDs"
+        },
+        "dailyChallenge": {
+          "type": "object",
+          "description": "Daily streak and bonus points record"
+        },
+        "generatedImages": {
+          "type": "array",
+          "description": "List of pedagogical illustrations saved by the student"
+        },
+        "updatedAt": {
+          "type": "string",
+          "description": "Last updated timestamp in ISO format",
+          "maxLength": 50
+        }
+      },
+      "required": ["userId", "progress", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": {
+        "$ref": "UserProfile"
+      },
+      "description": "Isolated pupil profile documents accessible only by the account owner"
+    },
+    "/user_data/{userId}": {
+      "schema": {
+        "$ref": "UserDataStore"
+      },
+      "description": "Isolated pupil quiz progress and bookmarks accessible only by the account owner"
+    }
+  }
+}

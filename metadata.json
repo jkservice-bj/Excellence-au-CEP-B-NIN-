@@ -1,0 +1,6 @@
+{
+  "name": "Excellence au CEP Bénin",
+  "description": "Plateforme complète et interactive de révision des cours du CM2 au Bénin en Éducation Sociale (Histoire, Géographie, Civisme, Morale) et Éducation Scientifique et Technologique (EST) avec quiz à 4 étapes d'excellence.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
